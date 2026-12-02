@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "./secureStore";
 
 export async function getActiveProfileId(): Promise<string | null> {
   return SecureStore.getItemAsync("active_profile");

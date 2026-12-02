@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "./secureStore";
 
 // En dev usa la IP de la red local. En prod cambia por tu dominio.
 export const API_BASE = "http://192.168.1.162:3001";

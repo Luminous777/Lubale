@@ -7,7 +7,7 @@ import { useLocalSearchParams, useRouter, useNavigation } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { getProfile, updateProfile, generateAiBio, type ProfileDetail, API_BASE } from "@/lib/api";
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "../../lib/secureStore";
 import { Button, Card, SectionLabel } from "@/components/ui";
 import { colors, radius, spacing, font } from "@/lib/theme";
 
