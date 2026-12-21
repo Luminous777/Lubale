@@ -348,7 +348,7 @@ export async function reassignProfileOwnerFormAction(
   const email = String(formData.get("newOwnerEmail") ?? "");
   const res = await reassignProfileOwnerAction(orgSlug, profileId, email);
   if (res && "error" in res) return { error: res.error };
-  redirect(`/dashboard/${orgSlug}/cards/${profileId}/edit`);
+  redirect(`/dashboard/${orgSlug}/cards/${profileId}/edit-profile`);
 }
 
 export async function deactivateProfileForm(

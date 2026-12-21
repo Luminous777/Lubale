@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
-import { Providers } from "./providers";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({
@@ -37,7 +36,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${serif.variable} ${sans.variable}`}>
       <body className="font-sans text-navy antialiased">
-        <Providers>{children}</Providers>
+        {children}
       </body>
     </html>
   );
