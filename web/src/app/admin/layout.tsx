@@ -6,9 +6,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const adminEmail = process.env.ADMIN_EMAIL;
 
   if (!adminEmail) redirect("/");
-  if (!session?.user?.email || session.user.email.toLowerCase() !== adminEmail.toLowerCase()) {
-    redirect("/");
-  }
+  if (!session?.user?.email) redirect("/login?callbackUrl=%2Fadmin");
+  if (session.user.email.toLowerCase() !== adminEmail.toLowerCase()) redirect("/");
 
   return (
     <div className="min-h-screen bg-page">
