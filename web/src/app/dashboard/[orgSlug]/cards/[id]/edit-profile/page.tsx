@@ -8,13 +8,13 @@ import { getPlanFeatures } from "@/lib/plan";
 import { EditProfileForm } from "@/components/dashboard/EditProfileForm";
 import { ReassignOwnerForm } from "@/components/dashboard/ReassignOwnerForm";
 
-export default async function EditCardPage(props: {
-  params: Promise<{ orgSlug: string; profileId: string }>;
+export default async function EditCardProfilePage(props: {
+  params: Promise<{ orgSlug: string; id: string }>;
 }) {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
 
-  const { orgSlug, profileId } = await props.params;
+  const { orgSlug, id: profileId } = await props.params;
   const row = await getMembershipForUser(orgSlug, session.user.id);
   if (!row || row.membership.status !== MembershipStatus.active) redirect("/dashboard");
 
